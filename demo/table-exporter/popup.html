@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-demo="table-exporter">
+  <head>
+    <meta charset="utf-8" />
+    <title>Table Exporter</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>body { width: auto !important; } #edit { display: none; }</style>
+    <script src="shim.js"></script>
+  </head>
+  <body>
+    <header><img src="icons/48.png" alt="" /><h1>Table Exporter</h1></header>
+    <main>
+      <p id="empty" class="empty">Looking for data on this page…</p>
+      <div id="result" hidden>
+        <label class="field">Data found on this page<select id="source"></select></label>
+        <fieldset><legend>Columns to include</legend><div id="columns"></div></fieldset>
+        <div class="preview" tabindex="0" role="region" aria-label="Preview"><table id="preview"></table></div>
+        <p id="count" class="status"></p>
+        <div class="row">
+          <button id="download" class="primary grow">Download CSV</button>
+          <button id="copy">Copy for Sheets</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </main>
+    <script src="csv.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

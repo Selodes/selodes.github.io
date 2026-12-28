@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selman Ekşi | Custom Chrome extensions</title>
+<meta name="description" content="Custom Chrome extensions that take repetitive work out of the browser. Try three working samples on the page, nothing to install.">
+<meta property="og:title" content="Custom Chrome extensions, try them on the page">
+<meta property="og:description" content="Export tables, fill in long forms, answer the same message faster. Three working samples, nothing to install.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://selodes.github.io/">
+<meta property="og:url" content="https://selodes.github.io/">
+<meta property="og:image" content="https://selodes.github.io/img/share.png">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="me" href="#top"><img src="img/logo.png" alt="" width="36" height="36"><span>Selman Ekşi</span></a>
+  <nav><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+  <a class="btn" href="https://contra.com/selman_eksi_go05skqk">Hire me on Contra</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Custom Chrome extensions for the work you repeat every day</h1>
+    <p>Three of my extensions run right here on the page. Pick one and use it, there is nothing to install.</p>
+  </section>
+
+  <section class="demo" aria-label="Try the extensions">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-table" data-demo="table-exporter" aria-controls="stage" aria-selected="true">Export a table</button>
+      <button role="tab" id="t-form" data-demo="form-filler" aria-controls="stage" aria-selected="false" tabindex="-1">Fill in a form</button>
+      <button role="tab" id="t-reply" data-demo="quick-replies" aria-controls="stage" aria-selected="false" tabindex="-1">Answer a message</button>
+    </div>
+    <div class="stage" id="stage" role="tabpanel" aria-labelledby="t-table">
+      <div class="bar">
+        <p id="hint"></p>
+        <button id="reset" type="button">Start over</button>
+      </div>
+      <div class="frames">
+        <iframe id="page" title="Sample website"></iframe>
+        <div class="pop"><iframe id="popup" title="The extension"></iframe></div>
+      </div>
+    </div>
+    <p class="small">The companies and people shown are invented. Everything runs in your own browser and nothing you type is sent anywhere.</p>
+  </section>
+
+  <section class="watch">
+    <div>
+      <h2>Some extensions work while you do something else</h2>
+      <p>Price Watch checks product pages in the background and tells you when a price changes or reaches your target. It needs a real installation for that, so here is a picture of it.</p>
+      <p>The same idea works for stock levels, new listings, order statuses or any page you keep refreshing.</p>
+    </div>
+    <img src="img/price-watch.webp" width="1280" height="769" loading="lazy" alt="Price Watch popup listing two products with their price history, next to a shop page">
+  </section>
+
+  <section class="how" id="how">
+    <h2>How we would work together</h2>
+    <ol>
+      <li><h3>You show me the task</h3><p>Send me the website and what you do there, step by step. A short screen recording is ideal.</p></li>
+      <li><h3>I tell you if it can be done</h3><p>You get an honest answer, with a price and a date.</p></li>
+      <li><h3>You try a first version</h3><p>You use it on your real work, then I adjust it. Two rounds of changes are included.</p></li>
+    </ol>
+    <div class="get">
+      <h3>What you receive</h3>
+      <ul>
+        <li>A working extension built on Manifest V3, the current Chrome standard</li>
+        <li>The full source code, which belongs to you</li>
+        <li>Simple installation steps</li>
+        <li>Only the browser permissions the task really needs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>Before you write to me</h2>
+    <details><summary>Will it work in Edge, Brave or Opera?</summary><p>Usually yes, because they use the same technology as Chrome. Tell me which one you use and I will plan for it.</p></details>
+    <details><summary>Can it go in the Chrome Web Store?</summary><p>I can prepare the files and the text. You publish from your own developer account, so the extension stays yours. Google charges a one-time registration fee and decides on approval.</p></details>
+    <details><summary>What happens if the website changes later?</summary><p>An update to the site can break an extension. Fixes after delivery are a small separate order.</p></details>
+    <details><summary>Is there anything you do not build?</summary><p>Tools for spam, fake reviews or clicks, collecting passwords, or getting around a site's security.</p></details>
+  </section>
+
+  <section class="end">
+    <h2>What do you do in the browser every day that you would rather not?</h2>
+    <a class="btn" href="https://contra.com/selman_eksi_go05skqk">Tell me on Contra</a>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

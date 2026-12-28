@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-demo="form-filler">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form Filler</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      body { width: 340px; }
+      .check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+      .check input { accent-color: var(--accent); margin: 0; }
+      #ready { display: grid; gap: 12px; }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>body { width: auto !important; } #edit { display: none; }</style>
+    <script src="shim.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" />
+      <h1>Form Filler</h1>
+      <button id="edit" class="link">Edit profiles</button>
+    </header>
+    <main>
+      <div id="none" class="empty" hidden>
+        <p>Save your first profile, then fill any form with one click.</p>
+        <button id="create" class="primary">Create a profile</button>
+      </div>
+      <div id="ready" hidden>
+        <label class="field">Profile<select id="profile"></select></label>
+        <label class="check"><input id="overwrite" type="checkbox" /> Replace text already in the form</label>
+        <button id="fill" class="primary">Fill this form</button>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </main>
+    <script src="profiles.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

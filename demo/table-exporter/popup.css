@@ -1,0 +1,20 @@
+body { width: 460px; }
+#result { display: grid; gap: 12px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 6px; font-size: 12px; color: var(--muted); }
+#columns { display: flex; flex-wrap: wrap; gap: 6px; }
+#columns label {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+#columns label:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+#columns input { accent-color: var(--accent); margin: 0; }
+.preview { overflow: auto; max-height: 246px; scrollbar-width: thin; border: 1px solid var(--line); border-radius: 6px; }
+.preview table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+.preview th, .preview td {
+  padding: 6px 10px; text-align: left; white-space: nowrap;
+  max-width: 170px; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid var(--line);
+}
+.preview tr:last-child td { border-bottom: 0; }
+.preview th { position: sticky; top: 0; background: var(--panel); font-weight: 600; }
+#count { min-height: 0; }

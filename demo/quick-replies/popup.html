@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-demo="quick-replies">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Replies</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>body { width: auto !important; } #edit { display: none; }</style>
+    <script src="shim.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" />
+      <h1>Quick Replies</h1>
+      <button id="new" class="link">New reply</button>
+    </header>
+
+    <main id="listView">
+      <div id="none" class="empty" hidden>
+        <p>Save the answers you write again and again, then insert them with one click.</p>
+        <button id="create" class="primary">Write your first reply</button>
+      </div>
+      <input id="search" type="text" placeholder="Search replies" aria-label="Search replies" />
+      <ul id="list"></ul>
+      <p id="noMatch" class="empty" hidden>No reply matches your search.</p>
+    </main>
+
+    <form id="fillView" hidden autocomplete="off">
+      <h2 id="fillTitle"></h2>
+      <div id="blanks"></div>
+      <div id="preview" aria-label="Preview"></div>
+      <div class="row">
+        <button class="primary grow" type="submit">Insert</button>
+        <button id="copy" type="button">Copy</button>
+        <button id="back" type="button">Back</button>
+      </div>
+    </form>
+
+    <form id="editView" hidden autocomplete="off">
+      <label class="field">Title<input id="title" type="text" required maxlength="60" /></label>
+      <label class="field">Reply<textarea id="text" required rows="8"></textarea></label>
+      <p class="hint">Put parts that change in curly brackets, such as {customer name}. You are asked for them each time.</p>
+      <div class="row">
+        <button class="primary grow" type="submit">Save reply</button>
+        <button id="remove" type="button">Delete</button>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <script src="template.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

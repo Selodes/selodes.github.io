@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Supplier directory</title>
+<style>
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#23262b;background:#fbfaf7}
+header{padding:20px 48px;background:#22333b;color:#fff;display:flex;justify-content:space-between}
+header a{color:#d7e0e3;margin-left:22px;text-decoration:none}
+main{padding:32px 48px;max-width:1100px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 12px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:10px 14px;border:1px solid #e4e0d6}th{background:#f1ede2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #e4e0d6;padding:14px}
+.card .pic{height:90px;background:#e9e3d3;margin-bottom:10px}
+.card h3{font-size:16px;margin:0 0 4px}.card .price{font-weight:600}.card .stock{color:#61707a;font-size:13px}
+.card a{color:#22333b}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}header{padding:16px 22px}main{padding:22px;overflow-x:auto}th,td{padding:8px 10px;font-size:14px}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}header nav{display:none}</style></head>
+<body>
+<header><strong>Harbor &amp; Pine Wholesale</strong><nav><a href="/a">Suppliers</a><a href="/b">Catalogue</a><a href="/c">Orders</a><a href="/d">Help</a></nav></header>
+<main>
+<h1>Suppliers</h1>
+<table id="suppliers">
+<thead><tr><th>Company</th><th>Country</th><th>Contact</th><th>Email</th><th>Min. order</th></tr></thead>
+<tbody>
+<tr><td>Alder Timber</td><td>Finland</td><td>Mika Laine</td><td>sales@alder.example</td><td>€1,200</td></tr>
+<tr><td>Brightwick, Ltd</td><td>Ireland</td><td>Orla Byrne</td><td>orders@brightwick.example</td><td>€450</td></tr>
+<tr><td>Casa Olmo</td><td>Spain</td><td>Inés Vidal</td><td>hola@casaolmo.example</td><td>€300</td></tr>
+<tr><td>Dorn "Handwerk"</td><td>Germany</td><td>Jonas Weiß</td><td>kontakt@dorn.example</td><td>€900</td></tr>
+<tr><td>Eastfield Linen</td><td>Lithuania</td><td>Rūta Kazlas</td><td>info@eastfield.example</td><td>€250</td></tr>
+<tr><td>Ferro Studio</td><td>Italy</td><td>Luca Sanna</td><td>ciao@ferro.example</td><td>€700</td></tr>
+<tr><td>Greywater Glass</td><td>Czechia</td><td>Petra Nová</td><td>trade@greywater.example</td><td>€520</td></tr>
+</tbody></table>
+<h2>New in the catalogue</h2>
+<div class="grid" id="grid"></div>
+<table id="merged" style="margin-top:36px"><caption>Shipping zones</caption>
+<tr><th rowspan="2">Zone</th><th colspan="2">Parcel</th></tr><tr><th>Weight</th><th>Rate</th></tr>
+<tr><td rowspan="2">EU</td><td>0-5 kg</td><td>€9</td></tr>
+<tr><td>5-20 kg</td><td>€17</td></tr>
+<tr><td>World</td><td colspan="2">On request</td></tr>
+</table>
+</main>
+<script>
+const items=[["Oak serving board","€38.00","In stock"],["Linen throw","€64.00","In stock"],["Iron hook set","€21.50","Low stock"],["Glass carafe","€29.00","In stock"],["Beeswax candle","€12.00","Sold out"],["Stoneware bowl","€26.00","In stock"],["Wool runner","€118.00","In stock"],["Birch stool","€89.00","Low stock"]];
+document.getElementById('grid').innerHTML=items.map(([n,p,s],i)=>`<div class="card${i==2?' sale':''}"><a href="/item/${i+1}"><div class="pic"></div></a><h3><a href="/item/${i+1}" title="${n}">${n.length>16?n.slice(0,13)+"...":n}</a></h3><div class="price">${p}</div><div class="stock">${s}</div></div>`).join('');
+</script>
+<script>document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});document.getElementById('reply')?.focus({preventScroll:true})</script></body></html>

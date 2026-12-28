@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>New customer</title>
+<style>
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#23262b;background:#f4f5f2}
+header{padding:20px 48px;background:#37493a;color:#fff}
+form{margin:32px 48px;padding:28px;background:#fff;max-width:700px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;border:1px solid #dcdfd6}
+h1{grid-column:1/-1;margin:0;font-size:24px}label{display:grid;gap:4px;font-size:13px;color:#4c564e}
+input,select,textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #b9c0b4;color:#23262b;background:#fff}.wide{grid-column:1/-1}
+button{justify-self:start;padding:10px 20px;background:#37493a;color:#fff;border:0;font:inherit}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}header{padding:16px 22px}form{margin:20px 22px;padding:20px}@media(max-width:480px){form{grid-template-columns:1fr}}input,select,textarea{width:100%;min-width:0}</style></head>
+<body><header><strong>Field &amp; Fern CRM</strong></header>
+<form onsubmit="return false">
+<h1>New customer</h1>
+<label>First name<input id="a" autocomplete="given-name"></label>
+<label>Surname<input id="b" name="customer_surname"></label>
+<label>Work e-mail<input id="c" type="email" name="x1"></label>
+<label>Mobile<input id="d" type="tel"></label>
+<label>Company name<input id="e" name="companyName"></label>
+<label>VAT number<input id="f" name="vat_no"></label>
+<label class="wide">Street address<input id="g" name="addr"></label>
+<label>Town / City<input id="h"></label>
+<label>Post code<input id="i"></label>
+<label>Country<select id="j"><option value="">Choose…</option><option value="DE">Germany</option><option value="IE">Ireland</option><option value="ES">Spain</option></select></label>
+<label>Portal password<input id="k" type="password"></label>
+<label>Card number<input id="l" name="card_number"></label>
+<label>Reference<input id="m" value="REF-2041"></label>
+<label class="wide">Notes<textarea id="n" rows="2">Existing note</textarea></label>
+<button>Save customer</button>
+</form>
+<script>window.events=[];document.addEventListener('input',e=>events.push(e.target.id));</script>
+<script>document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});document.getElementById('reply')?.focus({preventScroll:true})</script></body></html>
