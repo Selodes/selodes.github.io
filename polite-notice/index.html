@@ -16,22 +16,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="planks">
+<p class="strip">Concept project by <a href="https://selodes.github.io">Selman Ekşi</a>. The product is invented, the website works.</p>
 <nav><a class="brand" href="#top"><img src="logo.svg" alt="">Polite Notice</a><a href="#signs">The three signs</a><a href="#screen">The app</a><a class="btn" href="#write">Write a notice</a></nav>
-<main id="top" class="hero"><div class="in">
-<div>
-<h1>Late invoices, chased with good manners</h1>
-<p class="lead">You did the work. Polite Notice asks for the money, so you don't have to write that email again.</p>
+<main id="top" class="hero">
+<div class="say"><h1>Late invoices, chased with good manners</h1>
+<p class="lead">You did the work. Polite Notice asks for the money, so you don't have to write that email again.</p></div>
+<div class="door"><div class="photo" id="hero"><img src="foto/kapi-polite.webp" width="1600" height="1200" fetchpriority="high" decoding="sync" alt="A blue enamel sign screwed to a green wooden door"></div>
 <fieldset class="late"><legend>How late is the payment?</legend><div class="pick">
-<label><input type="radio" name="late" value="polite" checked><span>3 days</span></label>
-<label><input type="radio" name="late" value="second"><span>14 days</span></label>
-<label><input type="radio" name="late" value="final"><span>30 days</span></label>
-<label><input type="radio" name="late" value="paid"><span>Paid</span></label>
+<label><input type="radio" name="late" value="polite" autocomplete="off" checked><span>3 days</span></label>
+<label><input type="radio" name="late" value="second" autocomplete="off"><span>14 days</span></label>
+<label><input type="radio" name="late" value="final" autocomplete="off"><span>30 days</span></label>
+<label><input type="radio" name="late" value="paid" autocomplete="off"><span>Paid</span></label>
 </div></fieldset>
-</div>
-<div id="hero" aria-live="polite"><div data-sign="polite"></div></div>
-</div></main>
-</div>
+<p class="hide" id="says" aria-live="polite"></p></div>
+</main>
 
 <section id="signs" class="band"><div class="in">
 <h2>Three signs, each a little firmer</h2>
@@ -78,7 +76,8 @@
 </div></section>
 
 <section class="band planks end"><div data-sign="polite" data-title="Kindly pay" data-text="the person who did the work."></div></section>
-<footer><div class="in"><span>Concept project by Selman Ekşi. Polite Notice is an invented product, and the clients and amounts are samples.</span><a href="https://selodes.github.io">selodes.github.io</a></div></footer>
+<footer><div class="in"><p class="offer">I design logos and one-page websites for new businesses. <a href="https://selodes.github.io/#get">See what is included and what it costs</a></p>
+<p>Concept project by <a href="https://selodes.github.io">Selman Ekşi</a>. Polite Notice is an invented product, and the clients and amounts are samples. Photograph from Unsplash.</p></div></footer>
 <script src="script.js"></script>
 </body>
 </html>

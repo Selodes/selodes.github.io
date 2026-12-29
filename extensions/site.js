@@ -30,5 +30,11 @@ for (const tab of tabs) {
     open(next.dataset.demo);
   });
 }
+// On a phone the sample page can be off the screen when the extension writes into it.
+$('page').addEventListener('load', () => $('page').contentDocument.addEventListener('input', (e) => {
+  if (e.target.id !== 'reply') return;
+  const box = $('page').getBoundingClientRect(), at = box.top + e.target.getBoundingClientRect().top;
+  if (at < 0 || at > innerHeight - 120) scrollBy({ top: at - innerHeight * 0.3, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
 $('reset').addEventListener('click', () => open($('stage').dataset.demo));
 open('table-exporter');

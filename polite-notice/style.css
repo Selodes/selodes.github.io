@@ -29,15 +29,21 @@ button,input,select{font:inherit;color:inherit}
 
 nav{display:flex;align-items:center;gap:28px;padding:20px max(5vw,18px,calc(50vw - 600px))}
 .brand{display:flex;align-items:center;gap:11px;margin-right:auto;font:800 28px/1 var(--sign);text-decoration:none;white-space:nowrap}
-.brand img{width:42px}
+.brand img{width:42px;flex:none}
 nav a:not(.brand,.btn){text-decoration:none}nav a:not(.brand,.btn):hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:7px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#2c3240}
-.hero{padding:clamp(20px,3.5vw,52px) max(5vw,18px) clamp(64px,8vw,112px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,76px);align-items:center}
-.hero .sign{transform-origin:7.5% 11%;transition:transform .5s cubic-bezier(.3,1.7,.5,1),background-color .2s}
-.hero .paid{transform:rotate(6deg)}
-.late{margin-top:32px}
+.strip{padding:9px max(5vw,18px,calc(50vw - 600px));background:var(--ink);color:#fff;font-size:15px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.say{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:18px clamp(28px,4vw,60px);align-items:end;padding:clamp(14px,2.4vw,34px) max(5vw,18px,calc(50vw - 600px)) clamp(24px,2.8vw,38px)}
+.say .lead{margin:0}
+/* The photograph runs edge to edge. The question sits on the bricks, left of the door. */
+.door{position:relative;background:#3f8f6d}
+.photo{height:clamp(420px,calc(100svh - 330px),860px);max-height:52vw;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.photo img[hidden]{display:none}
+.late{position:absolute;left:max(5vw,18px,calc(50vw - 600px));top:50%;translate:0 -50%;width:190px;padding:20px;border-radius:7px;background:var(--white)}
+.late legend{float:left;width:100%}.late .pick{clear:both;display:grid}
 legend{font-weight:700;margin-bottom:10px;padding:0}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick label{position:relative;cursor:pointer}
@@ -45,7 +51,6 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
 .pick span{display:flex;align-items:center;min-height:46px;padding:0 17px;border-radius:7px;background:#fff;font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
 .pick input:checked+span{background:var(--ink);color:#fff}
 .pick input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:3px}
-.fine{font-size:15px;color:#2f4a3e;margin-top:22px}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(36px,4vw,56px)}
 .steps h3{margin:34px 0 6px}.steps p{color:var(--soft)}
@@ -87,18 +92,23 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
 .end{padding-block:clamp(72px,9vw,128px)}
 .end .sign{max-width:760px;margin:auto}
 .end .sign b{font-size:12.4cqi}
-footer{background:var(--ink);color:#e9ebe6;padding:30px max(5vw,18px);font-size:16px}
-footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+footer{background:var(--ink);color:#e9ebe6;padding:44px max(5vw,18px);font-size:16px}
+footer .in{display:grid;gap:22px}footer p{max-width:62em}
+.offer{font:800 clamp(28px,3vw,40px)/1.1 var(--sign);max-width:22em;text-wrap:balance}
 .phone{width:390px;height:800px;border-radius:52px;background:#fff;border:11px solid var(--ink);overflow:hidden;position:relative;box-shadow:16px 22px 0 #1c3f3140;font-size:17px;line-height:1.4;text-align:left;flex:none}
 
 @media(max-width:900px){
-.hero .in,.write .in{grid-template-columns:minmax(0,1fr)}
+.say,.write .in{grid-template-columns:minmax(0,1fr)}
 nav a:not(.brand,.btn){display:none}
+.photo{height:auto;max-height:none;aspect-ratio:7/6}.photo img{object-position:86% 72%}
+.late{position:static;translate:none;width:auto;border-radius:0;padding:20px max(5vw,18px) 8px}.late .pick{display:flex}
 .app{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
+nav{gap:14px}nav .btn{padding:0 14px}
 .steps{grid-template-columns:minmax(0,1fr);gap:44px}
 .pairs li{grid-template-columns:minmax(0,1fr)}
 .main{padding:22px 18px 8px}.app header{padding:14px 18px}.app header span{display:none}
 .row{grid-template-columns:76px minmax(0,1fr) auto;gap:3px 13px}.row small:last-child{grid-column:2/4;text-align:left}.row .sign,.row .none{grid-row:1/4;align-self:start}.row .none{height:34px}
 .pick span{padding:0 14px}}
+@media(max-width:360px){nav{gap:8px}.brand{gap:8px;font-size:24px}.brand img{width:32px}nav .btn{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

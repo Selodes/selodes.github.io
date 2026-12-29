@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Inch</title>
+<meta name="description" content="Concept project: a hair salon where you mark the cut before you book the chair.">
+<link rel="canonical" href="https://selodes.github.io/honest-inch/">
+<meta property="og:url" content="https://selodes.github.io/honest-inch/">
+<meta property="og:title" content="Honest Inch">
+<meta property="og:description" content="Concept project: a hair salon where you mark the cut before you book the chair.">
+<meta property="og:image" content="https://selodes.github.io/honest-inch/share.jpg">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="strip">Concept project by <a href="https://selodes.github.io">Selman Ekşi</a>. The salon is invented.</p>
+<main id="top" class="mark">
+<div class="side">
+<div class="bar"><a class="brand" href="#top"><img src="logo.svg" alt="">Honest Inch</a><a href="#prices">Prices</a><a href="#book">Diary</a></div>
+<h1>Ask for an inch, lose an inch.</h1>
+<p>Pull the line to where your hair should end. We measure it in the chair and stop there.</p>
+<fieldset class="types"><legend>My hair is</legend>
+<label><input type="radio" name="type" value="straight" checked><span>straight</span></label>
+<label><input type="radio" name="type" value="wavy"><span>wavy</span></label>
+<label><input type="radio" name="type" value="curly"><span>curly</span></label></fieldset>
+</div>
+<div class="photo" id="photo"><img id="now" src="foto/straight.webp" alt="Long hair seen from behind"><img id="gone" src="foto/straight.webp" alt=""></div>
+<div class="tape" id="tape" aria-hidden="true"></div>
+<div class="line" id="line">
+<div class="read" id="read"><button type="button" id="less" aria-label="Take off less">&minus;</button><output id="size"></output><button type="button" id="more" aria-label="Take off more">+</button><p id="ends"></p><a class="go" href="#book">Find a chair</a></div>
+<div class="grip" id="grip" role="slider" tabindex="0" aria-label="How much comes off" aria-valuemin="0.5" aria-valuemax="11"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l8 10H12zM20 36l8-10H12z"/></svg></div>
+</div>
+<a class="go phone" href="#book">Find a chair for this cut</a>
+</main>
+
+<section class="how"><img src="foto/scissors.webp" loading="lazy" width="1200" height="1380" alt="A hairdresser about to trim long straight hair">
+<div><p class="big">We measure hair dry, because wet hair hangs longer than it really is.</p>
+<p class="big">Then we clip it where the cut will be and hand you a mirror. Move the clip as often as you like.</p>
+<p class="big">The first snip goes just below the clip. Taking off more is a minute's work. Putting it back is not.</p></div></section>
+
+<section id="prices" class="prices">
+<h2>The price is on the tape</h2>
+<div class="roll"><div id="roll" aria-hidden="true"></div><ul id="list"></ul></div>
+<p>Same price for everyone in the chair, wash and dry included. If we cut more than you marked, you don't pay. <button class="link" id="unit" type="button">Show centimetres</button></p>
+</section>
+
+<section id="book" class="book">
+<div class="head"><h2 id="dayname"></h2><div class="days" id="days" role="group" aria-label="Day"></div></div>
+<div class="spread">
+<div class="page"><p class="need" id="need"></p><div class="diary" id="diary"></div></div>
+<form class="card" id="card"><div class="edge" id="edge" aria-hidden="true"></div><div class="in" id="slip"></div></form>
+</div>
+</section>
+
+<footer><p class="word">Honest Inch</p>
+<p class="offer">I design logos and one-page websites for new businesses. <a href="https://selodes.github.io/#get">See what is included and what it costs</a></p>
+<p>Concept project by <a href="https://selodes.github.io">Selman Ekşi</a>. The salon is invented and nothing you book here is sent anywhere.</p>
+<p>Photographs from Unsplash: <a href="https://unsplash.com/photos/HF19cpvy-Dw">straight</a>, <a href="https://unsplash.com/photos/dnpa8k6TGRE">wavy</a>, <a href="https://unsplash.com/photos/u9A65nCgA9Y">curly</a>, <a href="https://unsplash.com/photos/qUXoDVRfFww">scissors</a>.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

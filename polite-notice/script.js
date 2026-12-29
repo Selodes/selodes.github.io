@@ -24,9 +24,9 @@ ${ROWS.map(([k, w, who, sum, what, when]) => `<div class="row">${k ? plate(k, w)
 <h3>Taken down</h3><p>Penrose Films paid £2,300 on Saturday, two days after the polite notice.</p></div></div>`;
 
 const letter = (kind, { client, you, no, sum }) => ({
-  polite: [`Polite notice: invoice ${no}`, `Hello ${client},\n\nInvoice ${no} for ${sum} was due three days ago. We expect it slipped your mind.\n\nIf it is already on its way, please ignore this notice. If something about the invoice is unclear, just reply and we will sort it out.\n\nWith thanks,\n${you}`],
+  polite: [`Polite notice: invoice ${no}`, `Hello ${client},\n\nInvoice ${no} for ${sum} was due three days ago. I expect it slipped your mind.\n\nIf it is already on its way, please ignore this notice. If something about the invoice is unclear, just reply and I will sort it out.\n\nWith thanks,\n${you}`],
   second: [`Second notice: invoice ${no}`, `Hello ${client},\n\nInvoice ${no} for ${sum} is now two weeks late.\n\nPlease reply with the day you will pay it. If the full amount is difficult this month, tell me what is possible and we can agree on two payments.\n\nWith thanks,\n${you}`],
-  final: [`Final notice: invoice ${no}`, `Hello ${client},\n\nInvoice ${no} for ${sum} is now thirty days late, and two notices have gone unanswered.\n\nI have put our current work on hold. It starts again on the day the payment arrives.\n\nThis is the last automatic notice. I will call you next.\n\n${you}`],
+  final: [`Final notice: invoice ${no}`, `Hello ${client},\n\nInvoice ${no} for ${sum} is now thirty days late, and two notices have gone unanswered.\n\nI have put our current work on hold. It starts again on the day the payment arrives.\n\nThis is the last notice. I will call you next.\n\n${you}`],
 }[kind]);
 
 {
@@ -35,11 +35,25 @@ const letter = (kind, { client, you, no, sum }) => ({
   if ($('app')) $('app').outerHTML = app();
 
   if ($('hero')) {
-    document.querySelectorAll('[name=late]').forEach((r) => r.addEventListener('change', () => {
-      const el = $('hero').firstElementChild;
-      el.className = `sign ${r.value}`;
-      [el.querySelector('b').textContent, el.querySelector('p').textContent] = SIGNS[r.value];
-    }));
+    // The other three photographs wait behind the first one, so a change shows at once.
+    const first = $('hero').firstElementChild, photos = { polite: first };
+    const photo = (kind) => {
+      if (photos[kind]) return photos[kind];
+      const img = Object.assign(new Image(), { src: `foto/kapi-${kind}.webp`, alt: '', decoding: 'sync', hidden: true });
+      $('hero').append(img);
+      return (photos[kind] = img);
+    };
+    let late = 'polite';
+    const show = async (kind) => {
+      late = kind;
+      if (!photo(kind).complete) await photo(kind).decode().catch(() => {});
+      if (late !== kind) return;
+      for (const [k, img] of Object.entries(photos)) img.hidden = k !== kind;
+      photo(kind).alt = `Sign on a green wooden door: ${SIGNS[kind].join('. ')}`;
+      $('says').textContent = SIGNS[kind].join('. ');
+    };
+    document.querySelectorAll('[name=late]').forEach((r) => r.addEventListener('change', () => show(r.value)));
+    addEventListener('load', () => Object.keys(SIGNS).forEach((k) => photo(k).decode().catch(() => {})));
     const write = () => {
       const v = Object.fromEntries(['client', 'you', 'no', 'sum'].map((k) => [k, $(k).value.trim() || $(k).placeholder]));
       const [subject, body] = letter(document.querySelector('[name=kind]:checked').value, v);
